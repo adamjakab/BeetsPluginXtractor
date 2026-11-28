@@ -297,7 +297,7 @@ class XtractionTest(TestHelper, Assertions):
         self.assertEqual(4, len(seen))
         for is_main_thread, music_dir, filepath in seen:
             self.assertFalse(is_main_thread)
-            self.assertEqual(self.lib.directory, music_dir)
+            self.assertEqual(os.fsencode(self.lib.directory), music_dir)
             self.assertTrue(os.path.isabs(filepath), msg="Relative path in worker: {}".format(filepath))
             self.assertIsFile(filepath)
 
