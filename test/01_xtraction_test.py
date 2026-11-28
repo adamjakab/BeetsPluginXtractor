@@ -5,19 +5,20 @@ import stat
 import sys
 import threading
 import wave
+from unittest import TestCase
 from unittest.mock import patch
 
 import yaml
-from confuse import ConfigError
 from beets import context, plugins
 from beets.dbcore import types
 from beets.library import Item
 from beets.util import cached_classproperty
-from beetsplug.xtractor import helper
-from beetsplug.xtractor.command import XtractorCommand
+from confuse import ConfigError
 from mediafile import MediaFile
 
-from test.helper import TestHelper, Assertions, PLUGIN_NAME
+from beetsplug.xtractor import helper
+from beetsplug.xtractor.command import XtractorCommand
+from test.helper import PLUGIN_NAME, Assertions, TestHelper
 
 FIELD_PREFIX = "xtractor_"
 UPDATE_POLICIES = ["force", "if_empty", "if_similar", "never"]
@@ -45,6 +46,23 @@ EXTRACTOR_OUTPUT = {
             "Cluster1": 0.1, "Cluster2": 0.2, "Cluster3": 0.4, "Cluster4": 0.2, "Cluster5": 0.1}},
     },
 }
+
+
+class GetMaxDifferenceTest(TestCase):
+    def test_get_max_difference(self):
+        cases = [
+            ((2, False), 120, 2),
+            ((0.04, True), 120, 4.8),
+            ((0.04, True), -120, 4.8),
+            ((0.04, True), 0, 0),
+        ]
+        for max_difference, extracted_value, expected in cases:
+            with self.subTest(max_difference=max_difference, extracted_value=extracted_value):
+                canonical = {"max_difference": max_difference}
+
+                result = helper.get_max_difference(canonical, extracted_value)
+
+                self.assertAlmostEqual(expected, result)
 
 
 class ItemTypesTest(TestHelper, Assertions):
