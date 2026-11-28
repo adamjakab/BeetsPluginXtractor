@@ -7,7 +7,7 @@
 # Xtractor (Beets Plugin)
 
 The _beets-xtractor_ plugin lets you, through the use of the [Essentia](https://essentia.upf.edu/index.html) extractors,
-to obtain low and high level musical information from your songs.
+obtain low and high level musical information from your songs.
 
 Currently, the following attributes are extracted for each library item:
 `bpm`, `danceability`, `beats_count`, `average_loudness`, `danceable`, `gender`, `is_male`, `is_female`,
